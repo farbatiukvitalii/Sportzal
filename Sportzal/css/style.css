@@ -1,0 +1,1343 @@
+/* ==========================================================
+   Спортзал «Атлант» — фінальний проєкт (лабораторні 5–10, 15)
+   Методологія іменування: BEM (блок__елемент--модифікатор)
+   Макет: CSS Grid (grid-template-areas) + Flexbox для карток
+   ========================================================== */
+
+/* ---------- 1. Змінні та скидання (лаб. 5, 7, 9) ---------- */
+:root {
+  --c-ink: #16181d;
+  --c-muted: #5a6472;
+  --c-bg: #f5f7fa;
+  --c-surface: #ffffff;
+  --c-line: #d9dee5;
+  --c-accent: #d9480f;
+  --c-accent-dark: #a53508;
+  --c-steel: #1f2a37;
+  --c-steel-dark: #141b24;
+  --c-ok: #1d7a46;
+  --c-error: #b3202a;
+  --banner-h: 4.4rem;
+  --header-h: 7rem;
+  --offset: 0rem;
+  --radius: 0.8rem;
+  --shadow: 0 0.2rem 0.8rem rgba(31, 42, 55, 0.14);
+  --shadow-hover: 0 0.8rem 2rem rgba(31, 42, 55, 0.28);
+  --font-body: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif;
+  --font-head: Georgia, "Times New Roman", serif;
+}
+
+/* Універсальний селектор + border-box (лаб. 5, 7) */
+* {
+  box-sizing: border-box;
+}
+
+/* 62.5 % → 1rem = 10px (лаб. 9) */
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 14rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: var(--c-ink);
+  background-color: var(--c-bg);
+}
+
+body.has-banner {
+  padding-top: var(--banner-h);
+  --offset: var(--banner-h);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- 2. Типографіка (лаб. 5) ---------- */
+/* груповий селектор */
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  line-height: 1.25;
+  color: var(--c-steel);
+  margin: 0 0 1.2rem;
+}
+
+h1 {
+  font-size: 4rem;
+  text-align: left;
+}
+
+h2 {
+  font-size: 2.8rem;
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 2rem;
+}
+
+p {
+  margin: 0 0 1.4rem;
+  max-width: 72ch;
+}
+
+hr {
+  border: 0;
+  border-top: 0.2rem solid var(--c-accent);
+  margin: 3.2rem 0;
+  opacity: 0.5;
+}
+
+strong {
+  color: var(--c-ink);
+  font-weight: 700;
+}
+
+mark {
+  background-color: #ffe9a8;
+  padding: 0 0.4rem;
+  border-radius: 0.3rem;
+}
+
+small {
+  color: var(--c-muted);
+}
+
+/* ---------- 3. Посилання (лаб. 5, 6) ---------- */
+a {
+  color: var(--c-accent);
+  text-decoration: none;
+}
+
+/* селектор нащадка: посилання всередині абзаців */
+p a {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+/* :visited лише для посилань у тексті, не в навігації (лаб. 6) */
+p a:visited {
+  color: #6b3d8f;
+}
+
+a:hover {
+  color: var(--c-accent-dark);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 0.3rem solid #f2a900;
+  outline-offset: 0.2rem;
+}
+
+/* ---------- 4. Макет сторінки на CSS Grid (лаб. 8, 10) ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30rem;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "nav    nav"
+    "main   aside"
+    "footer footer";
+  gap: 0 2.4rem;
+  min-height: 100vh;
+}
+
+/* Макет без бічної панелі — для сторінок із таблицями (лаб. 10) */
+.layout--wide {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "header"
+    "nav"
+    "main"
+    "footer";
+}
+
+.layout__header {
+  grid-area: header;
+}
+.layout__nav {
+  grid-area: nav;
+}
+.layout__main {
+  grid-area: main;
+  padding: 2.4rem 0 4rem 2.4rem;
+  min-width: 0;
+}
+.layout__aside {
+  grid-area: aside;
+  padding: 2.4rem 2.4rem 4rem 0;
+}
+.layout__footer {
+  grid-area: footer;
+}
+
+.layout--wide .layout__main {
+  padding: 2.4rem;
+}
+
+/* ---------- 5. Банер (position: fixed, лаб. 8) ---------- */
+.banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  height: var(--banner-h);
+  padding: 0 1.6rem;
+  background-color: var(--c-ink);
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+.banner__text {
+  margin: 0;
+}
+
+.banner__close {
+  background: none;
+  border: 0.1rem solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  border-radius: 50%;
+  width: 2.8rem;
+  height: 2.8rem;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.banner__close:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Службове повідомлення, приховане через display: none (лаб. 8, 11) */
+.notice {
+  display: none;
+  padding: 1.2rem 1.6rem;
+  border-left: 0.4rem solid var(--c-ok);
+  background: #e7f5ec;
+  border-radius: var(--radius);
+  margin-bottom: 1.6rem;
+}
+
+.notice--visible {
+  display: block;
+}
+
+/* ---------- 6. Шапка (position: sticky, лаб. 8) ---------- */
+.site-header {
+  position: sticky;
+  top: var(--offset);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  height: var(--header-h);
+  padding: 0 2.4rem;
+  background-color: var(--c-surface);
+  border-bottom: 0.1rem solid var(--c-line);
+}
+
+/* id — один унікальний елемент (лаб. 6) */
+#site-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  color: var(--c-ink);
+}
+
+.site-header__logo {
+  width: 4.4rem;
+  height: 4.4rem;
+}
+
+.site-header__title {
+  font-family: var(--font-head);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.site-header__slogan {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--c-muted);
+}
+
+/* ---------- 7. Навігація (BEM, лаб. 5, 6, 10) ---------- */
+.nav {
+  position: sticky;
+  top: calc(var(--offset) + var(--header-h));
+  z-index: 40;
+  background-color: var(--c-steel);
+}
+
+.nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0 1.6rem;
+}
+
+.nav__item {
+  display: inline-block;
+  margin-right: 0.4rem;
+}
+
+/* :first-child / :last-child (лаб. 6) */
+.nav__item:first-child {
+  margin-left: 0;
+}
+.nav__item:last-child {
+  margin-right: 0;
+}
+
+.nav__link {
+  display: block;
+  padding: 1.2rem 1.4rem;
+  color: #fff;
+  font-weight: 600;
+  border-bottom: 0.4rem solid transparent;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.nav__link:hover {
+  background-color: var(--c-steel-dark);
+  color: #fff;
+}
+
+.nav__link:active {
+  background-color: #0b1118;
+}
+
+.nav__link--active {
+  border-bottom-color: var(--c-accent);
+  background-color: var(--c-steel-dark);
+}
+
+/* :not() — роздільник після всіх пунктів, крім останнього (лаб. 6) */
+.nav__item:not(:last-child) .nav__link {
+  box-shadow: inset -0.1rem 0 0 rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- 8. Кнопки (лаб. 6, 7) ---------- */
+.btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--c-accent);
+  border: 0.2rem solid var(--c-accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  background-color: var(--c-accent-dark);
+  border-color: var(--c-accent-dark);
+  color: #fff;
+}
+
+/* :active відрізняється від :hover (лаб. 6) */
+.btn:active {
+  background-color: #6e2305;
+  transform: translateY(0.1rem);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--c-steel);
+  border-color: var(--c-steel);
+}
+
+.btn--secondary:hover {
+  background-color: var(--c-steel);
+  border-color: var(--c-steel);
+}
+
+.btn--light {
+  background-color: #fff;
+  color: var(--c-accent);
+  border-color: #fff;
+}
+
+.btn--light:hover {
+  background-color: #ffe8dc;
+  color: var(--c-accent-dark);
+  border-color: #ffe8dc;
+}
+
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Нескінченна пульсація (animation-iteration-count: infinite, лаб. 7) */
+.btn--pulse {
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 1.2rem rgba(255, 255, 255, 0);
+  }
+}
+
+/* ---------- 9. Hero (лінійний градієнт, лаб. 7) ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.4rem;
+  overflow: hidden;
+  padding: 4rem 3.2rem;
+  margin-bottom: 3.2rem;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--c-steel) 0%, #6b2d12 60%, var(--c-accent) 100%);
+  color: #fff;
+}
+
+.hero__title {
+  color: #fff;
+}
+
+.hero__text {
+  font-size: 1.8rem;
+  max-width: 52ch;
+}
+
+.hero__links {
+  margin: 0 0 2rem;
+  font-size: 1.4rem;
+}
+
+.hero__links a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.hero__image {
+  flex: 0 0 18rem;
+  width: 18rem;
+  height: 18rem;
+  opacity: 0.9;
+}
+
+/* ---------- 10. Секції та списки ---------- */
+.section {
+  margin-bottom: 4.8rem;
+}
+
+/* дочірній селектор (лаб. 5) */
+.section > h2 {
+  padding-bottom: 0.8rem;
+  border-bottom: 0.3rem solid var(--c-accent);
+  display: inline-block;
+}
+
+.section__lead {
+  color: var(--c-muted);
+  margin-bottom: 2.4rem;
+}
+
+/* ::before для декоративного символу (лаб. 6) */
+.benefits {
+  list-style: none;
+  padding: 0;
+}
+
+.benefits__item {
+  position: relative;
+  padding-left: 3rem;
+  margin-bottom: 0.8rem;
+}
+
+.benefits__item::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  color: var(--c-accent);
+}
+
+.steps {
+  padding-left: 2.4rem;
+}
+
+.steps__item {
+  margin-bottom: 0.8rem;
+  padding-left: 0.6rem;
+}
+
+/* вкладені списки (лаб. 2) */
+.tree {
+  padding-left: 2.4rem;
+}
+
+.tree .tree {
+  list-style: circle;
+  margin-top: 0.4rem;
+}
+
+.def-list__term {
+  font-weight: 700;
+  color: var(--c-steel);
+  margin-top: 1.2rem;
+}
+
+.def-list__desc {
+  margin: 0 0 0.4rem 2.4rem;
+}
+
+/* ---------- 11. Картки: Flexbox + CSS3 (лаб. 7, 9) ---------- */
+.card-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.card {
+  position: relative; /* для бейджа (position: absolute, лаб. 8) */
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 calc((100% - 4rem) / 3);
+  overflow: hidden;
+  background-color: var(--c-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: card-in 0.6s ease-out backwards;
+}
+
+/* ступінчаста поява карток при завантаженні (@keyframes, лаб. 7) */
+.card:nth-child(2) { animation-delay: 0.08s; }
+.card:nth-child(3) { animation-delay: 0.16s; }
+.card:nth-child(4) { animation-delay: 0.24s; }
+.card:nth-child(5) { animation-delay: 0.32s; }
+.card:nth-child(6) { animation-delay: 0.4s; }
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: var(--shadow-hover);
+}
+
+.card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: filter 0.4s ease;
+}
+
+.card:hover .card__image {
+  filter: grayscale(0);
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.6rem;
+}
+
+.card__title {
+  font-size: 2rem;
+}
+
+.card__text {
+  flex: 1;
+  color: var(--c-muted);
+  font-size: 1.5rem;
+}
+
+.card__button {
+  align-self: flex-start;
+  padding: 0.8rem 1.6rem;
+  color: var(--c-steel);
+  font-weight: 600;
+  border: 0.2rem solid var(--c-steel);
+  border-radius: var(--radius);
+  transition: background-color 0.2s, color 0.2s, letter-spacing 0.2s;
+}
+
+/* власний hover кнопки, відмінний від hover картки */
+.card__button:hover {
+  background-color: var(--c-steel);
+  color: #fff;
+  letter-spacing: 0.05rem;
+}
+
+/* модифікатор: виділена картка з радіальним градієнтом (лаб. 7, 10) */
+.card--featured {
+  background: radial-gradient(circle at 30% 0%, #fff4d6 0%, #ffffff 70%);
+  outline: 0.3rem solid #f2a900;
+}
+
+/* бейдж: absolute відносно картки + z-index (лаб. 8) */
+.card__badge {
+  position: absolute;
+  top: 1.2rem;
+  right: -3.2rem;
+  z-index: 2;
+  width: 14rem;
+  padding: 0.3rem 0;
+  transform: rotate(35deg);
+  background-color: var(--c-accent);
+  color: #fff;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* ---------- 12. Акордеон (лаб. 15) ---------- */
+.accordion__item {
+  margin-bottom: 0.8rem;
+  background-color: var(--c-surface);
+  border: 0.1rem solid var(--c-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.accordion__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.6rem;
+  width: 100%;
+  padding: 1.4rem 1.6rem;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: var(--c-steel);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.accordion__header:hover {
+  background-color: #eef2f7;
+}
+
+.accordion__header::after {
+  content: "+";
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--c-accent);
+}
+
+.accordion__header[aria-expanded="true"]::after {
+  content: "−";
+}
+
+/* прихована відповідь за замовчуванням */
+.accordion__body {
+  display: none;
+  padding: 0 1.6rem 1.4rem;
+}
+
+.accordion__body.open {
+  display: block;
+  animation: reveal 0.3s ease-out;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-0.8rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 13. Вкладки (лаб. 15) ---------- */
+.tabs__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  border-bottom: 0.3rem solid var(--c-steel);
+}
+
+.tabs__btn {
+  padding: 1rem 1.8rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--c-steel);
+  background-color: #e3e9f1;
+  border: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.tabs__btn:hover {
+  background-color: #cfd9e6;
+}
+
+.tabs__btn.active {
+  background-color: var(--c-steel);
+  color: #fff;
+}
+
+.tabs__panel {
+  display: none;
+  padding: 2rem;
+  background-color: var(--c-surface);
+  border: 0.1rem solid var(--c-line);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.tabs__panel.active {
+  display: block;
+}
+
+/* ---------- 14. Блок API (лаб. 15) ---------- */
+.api__toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-bottom: 1.6rem;
+}
+
+.api__loading {
+  margin: 0;
+  color: var(--c-muted);
+  font-style: italic;
+}
+
+.hidden {
+  display: none;
+}
+
+.api__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.api__item {
+  padding: 1.2rem 1.6rem;
+  background-color: var(--c-surface);
+  border-left: 0.4rem solid var(--c-steel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.api__name {
+  font-weight: 700;
+  color: var(--c-steel);
+}
+
+.api__error {
+  padding: 1.2rem 1.6rem;
+  background-color: #fdecee;
+  border-left: 0.4rem solid var(--c-error);
+  border-radius: var(--radius);
+}
+
+/* ---------- 15. Бічна панель ---------- */
+.widget {
+  padding: 1.6rem;
+  margin-bottom: 2rem;
+  background-color: var(--c-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.widget__title {
+  font-size: 1.9rem;
+}
+
+.widget__list {
+  margin: 0;
+  padding-left: 2rem;
+}
+
+.widget__list li {
+  margin-bottom: 0.8rem;
+}
+
+/* ---------- 16. Форми (лаб. 3, 5, 6, 10) ---------- */
+.form__fieldset {
+  margin: 0 0 2.4rem;
+  padding: 1.6rem 2rem 1rem;
+  background-color: var(--c-surface);
+  border: 0.1rem solid var(--c-line);
+  border-radius: var(--radius);
+}
+
+.form__legend {
+  padding: 0 0.8rem;
+  font-weight: 700;
+  color: var(--c-steel);
+}
+
+.form__field {
+  margin-bottom: 1.6rem;
+}
+
+.form__label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+/* ::after додає «*» без зміни HTML підпису (лаб. 6) */
+.form__label--required::after {
+  content: " *";
+  color: var(--c-error);
+}
+
+.form__input,
+.form__select,
+.form__textarea {
+  display: block;
+  width: 100%;
+  max-width: 50rem;
+  padding: 0.9rem 1.2rem;
+  font: inherit;
+  color: var(--c-ink);
+  background-color: #fff;
+  border: 0.2rem solid var(--c-line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* :focus — видима рамка для доступності (лаб. 6) */
+.form__input:focus,
+.form__select:focus,
+.form__textarea:focus {
+  outline: none;
+  border-color: var(--c-steel);
+  box-shadow: 0 0 0 0.3rem rgba(31, 42, 55, 0.28);
+}
+
+/* атрибутні селектори (лаб. 6) */
+input[type="email"] {
+  border-left-width: 0.6rem;
+  border-left-color: var(--c-steel);
+}
+
+input[required],
+select[required],
+textarea[required] {
+  background-color: #fffdf5;
+}
+
+.form__input--invalid {
+  border-color: var(--c-error);
+}
+
+.form__error {
+  display: block;
+  min-height: 1.8rem;
+  margin-top: 0.4rem;
+  color: var(--c-error);
+  font-size: 1.4rem;
+}
+
+.form__hint {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.3rem;
+}
+
+.form__choice {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+/* :checked + label (лаб. 6) */
+.form__choice input:checked + label {
+  color: var(--c-ok);
+  font-weight: 700;
+}
+
+.form__counter {
+  text-align: right;
+  max-width: 50rem;
+  font-size: 1.3rem;
+  color: var(--c-muted);
+}
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+/* ---------- 17. Таблиці (лаб. 4, 5, 6) ---------- */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 3.2rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--c-surface);
+}
+
+.table__caption {
+  padding: 1rem;
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: left;
+  color: var(--c-steel);
+}
+
+.table th,
+.table td {
+  padding: 1rem 1.2rem;
+  border: 0.1rem solid var(--c-line);
+  text-align: center;
+}
+
+.table thead th {
+  background-color: var(--c-steel);
+  color: #fff;
+}
+
+.table tbody th,
+.table tfoot th {
+  background-color: #e3e9f1;
+  color: var(--c-steel);
+  white-space: nowrap;
+}
+
+/* «зебра» (лаб. 6) */
+.table tbody tr:nth-child(even) td {
+  background-color: #f1f4f8;
+}
+
+.table__cell--lunch {
+  background-color: #fff4d6 !important;
+  font-style: italic;
+}
+
+.table__cell--double {
+  background-color: #ffe8dc !important;
+  font-weight: 600;
+}
+
+.table tfoot td {
+  font-weight: 700;
+  background-color: #e3e9f1;
+}
+
+.table--narrow {
+  max-width: 44rem;
+}
+
+/* ---------- 18. Калькулятор (лаб. 11) ---------- */
+.calc {
+  max-width: 54rem;
+  padding: 2rem;
+  margin-bottom: 3.2rem;
+  background-color: var(--c-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.calc__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-bottom: 1.6rem;
+}
+
+.calc__row .form__input,
+.calc__row .form__select {
+  flex: 1 1 12rem;
+}
+
+.calc__result {
+  min-height: 4.4rem;
+  padding: 1rem 1.4rem;
+  margin: 1.6rem 0 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--c-ok);
+  background-color: #e7f5ec;
+  border-radius: var(--radius);
+}
+
+.calc__result--error {
+  color: var(--c-error);
+  background-color: #fdecee;
+}
+
+/* ---------- 19. Показати більше та лічильник (лаб. 11) ---------- */
+.more {
+  display: none;
+  padding: 1.6rem;
+  margin: 1.6rem 0;
+  background-color: var(--c-surface);
+  border-left: 0.4rem solid var(--c-accent);
+  border-radius: var(--radius);
+}
+
+.more--open {
+  display: block;
+}
+
+.counter {
+  margin-top: 2rem;
+}
+
+.counter__value {
+  display: inline-block;
+  min-width: 3rem;
+  font-weight: 700;
+  color: var(--c-accent);
+}
+
+/* ---------- 20. Демонстрації для захисту (лаб. 5, 6, 8) ---------- */
+/* Лаб. 5: конфлікт двох правил однакової специфічності — виграє те, що нижче */
+.demo-cascade {
+  color: #1d7a46;
+}
+.demo-cascade {
+  color: #1f3a5f; /* застосується саме цей колір — він пізніше у файлі */
+}
+
+/* Лаб. 6: клас проти id — id має вищу специфічність */
+.demo-specificity {
+  background-color: #ffe9a8;
+}
+#demo-specificity-id {
+  background-color: #c9e8d6; /* перемагає клас, хоча стоїть навіть раніше за порядком */
+}
+
+.demo-box {
+  padding: 1rem 1.4rem;
+  border-radius: var(--radius);
+  max-width: 72ch;
+}
+
+/* Лаб. 8: display: block та inline-block для трьох однакових кнопок */
+.demo-buttons {
+  margin-bottom: 1.6rem;
+}
+
+.demo-buttons__btn {
+  padding: 0.8rem 1.6rem;
+  color: #fff;
+  background-color: var(--c-steel);
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.demo-buttons--block .demo-buttons__btn {
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.demo-buttons--inline .demo-buttons__btn {
+  display: inline-block;
+  margin-right: 0.6rem;
+}
+
+/* ---------- 21. Підвал і кнопка «Догори» ---------- */
+.site-footer {
+  padding: 2.4rem;
+  color: #dfe6ef;
+  background-color: var(--c-steel-dark);
+  text-align: center;
+  font-size: 1.4rem;
+}
+
+.site-footer p {
+  margin: 0 auto 0.6rem;
+}
+
+.site-footer a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* position: fixed; з'являється після прокручування (клас додає JS) */
+.back-to-top {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5rem;
+  height: 5rem;
+  font-size: 2.4rem;
+  color: #fff;
+  background-color: var(--c-accent);
+  border-radius: 50%;
+  box-shadow: var(--shadow-hover);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  transform: translateY(1rem);
+}
+
+.back-to-top--visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  color: #fff;
+  background-color: var(--c-accent-dark);
+}
+
+/* ---------- 22. Сторінки 404 та підтвердження PHP ---------- */
+.message-page {
+  max-width: 64rem;
+  margin: 6rem auto;
+  padding: 3.2rem;
+  background-color: var(--c-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.message-page__code {
+  font-family: var(--font-head);
+  font-size: 9rem;
+  line-height: 1;
+  color: var(--c-accent);
+  margin: 0;
+}
+
+.result-list {
+  padding-left: 2rem;
+}
+
+.result-list--error li {
+  color: var(--c-error);
+}
+
+/* ---------- 23. Адаптивність (лаб. 9, 10) ---------- */
+
+/* Дуже великі монітори: обмежуємо ширину контенту */
+@media (min-width: 1440px) {
+  .layout {
+    max-width: 130rem;
+    margin: 0 auto;
+    box-shadow: 0 0 4rem rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Планшет (769–1024px): бічна панель під шапкою, горизонтальною смугою */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .layout:not(.layout--wide) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "nav"
+      "aside"
+      "main"
+      "footer";
+  }
+
+  .layout__aside {
+    padding: 2.4rem 2.4rem 0;
+  }
+
+  .layout__main {
+    padding: 2.4rem;
+  }
+
+  .layout__aside .widget {
+    display: inline-block;
+    vertical-align: top;
+    width: calc(50% - 1rem);
+  }
+
+  .card {
+    flex-basis: calc((100% - 2rem) / 2);
+  }
+}
+
+/* Смартфони та вузькі планшети (до 768px) */
+@media (max-width: 768px) {
+  :root {
+    --header-h: 6.4rem;
+  }
+
+  /* одна колонка: сайдбар під контентом */
+  .layout,
+  .layout--wide {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "nav"
+      "main"
+      "aside"
+      "footer";
+    gap: 0;
+  }
+
+  .layout__main,
+  .layout--wide .layout__main {
+    padding: 1.6rem;
+  }
+
+  .layout__aside {
+    padding: 0 1.6rem 2.4rem;
+  }
+
+  /* меню: з горизонтального у вертикальне */
+  .nav {
+    position: static;
+  }
+
+  .nav__list {
+    padding: 0;
+  }
+
+  .nav__item {
+    display: block;
+    margin: 0;
+  }
+
+  .nav__link {
+    border-bottom: 0.1rem solid rgba(255, 255, 255, 0.12);
+    border-left: 0.4rem solid transparent;
+  }
+
+  .nav__link--active {
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+    border-left-color: var(--c-accent);
+  }
+
+  .nav__item:not(:last-child) .nav__link {
+    box-shadow: none;
+  }
+
+  /* зменшені заголовки */
+  h1 {
+    font-size: 3rem;
+  }
+
+  h2 {
+    font-size: 2.4rem;
+  }
+
+  .site-header {
+    padding: 0 1.6rem;
+  }
+
+  .hero {
+    padding: 2.4rem 1.6rem;
+  }
+
+  /* дві картки в ряд (481–768) */
+  .card {
+    flex-basis: calc((100% - 2rem) / 2);
+  }
+
+  .form__input,
+  .form__select,
+  .form__textarea {
+    max-width: none;
+  }
+}
+
+/* Планшетний профіль 481–768px: явно дві картки в ряд (лаб. 9) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .card-list {
+    gap: 1.6rem;
+  }
+}
+
+/* Малі смартфони (до 480px) */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2.6rem;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+  }
+
+  /* одна картка в стовпець */
+  .card {
+    flex-basis: 100%;
+  }
+
+  /* другорядне декоративне зображення ховаємо */
+  .hero__image {
+    display: none;
+  }
+
+  .site-header__slogan {
+    display: none;
+  }
+
+  .banner {
+    font-size: 1.2rem;
+    padding: 0 1rem;
+  }
+
+  .tabs__btn {
+    flex: 1 1 45%;
+  }
+}
+
+/* Повага до налаштувань користувача щодо анімацій */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- 24. Кнопки форми (BEM-міксин) ---------- */
+.form__button {
+  min-width: 15rem;
+}

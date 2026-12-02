@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Запис на пробне тренування — спортзал «Атлант»</title>
+  <meta name="description" content="Форма запису на безкоштовне пробне тренування в спортзалі «Атлант»: залиште контакти, оберіть тему звернення та зручний спосіб зв'язку.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body class="has-banner">
+  <!-- Банер угорі сторінки: position: fixed, закривається кнопкою (js/app.js) -->
+  <div class="banner" role="region" aria-label="Оголошення">
+    <p class="banner__text">Пробне тренування безкоштовне — запишіться до кінця місяця.</p>
+    <button class="banner__close" type="button" aria-label="Закрити оголошення">×</button>
+  </div>
+
+  <div class="layout" id="top">
+    <!-- Шапка сайту (sticky) -->
+    <header class="layout__header site-header" id="site-header">
+      <a id="site-brand" href="index.html" title="На головну">
+        <img class="site-header__logo" src="img/logo.svg" width="44" height="44" alt="Логотип спортзалу «Атлант»: гантель">
+        <span class="site-header__title">Спортзал «Атлант»<span class="site-header__slogan">Тренажерний зал у Чернівцях</span></span>
+      </a>
+    </header>
+
+    <!-- Головне меню: однакове на всіх сторінках -->
+    <nav class="layout__nav nav" aria-label="Головне меню">
+      <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="index.html" title="Головна сторінка спортзалу">Головна</a></li>
+          <li class="nav__item"><a class="nav__link" href="about.html" title="Про зал, зони та як побудовано сайт">Про зал</a></li>
+          <li class="nav__item"><a class="nav__link" href="schedule.html" title="Розклад групових занять">Розклад</a></li>
+          <li class="nav__item"><a class="nav__link" href="location.html" title="Карта та як нас знайти">Локація</a></li>
+          <li class="nav__item"><a class="nav__link" href="contacts.html" title="Телефон, пошта та графік роботи">Контакти</a></li>
+          <li class="nav__item"><a class="nav__link nav__link--active" href="feedback.html" title="Запис на пробне тренування" aria-current="page">Запис</a></li>
+          <li class="nav__item"><a class="nav__link" href="calculator.html" title="Калькулятор, ІМТ і конвертер температур">Калькулятор</a></li>
+          <li class="nav__item"><a class="nav__link" href="index-bootstrap.html" title="Та сама головна сторінка на Bootstrap 5">Bootstrap-версія</a></li>
+      </ul>
+    </nav>
+
+    <main class="layout__main">
+      <h1>Запис на пробне тренування</h1>
+      <p>Заповніть форму — <mark>адміністратор зателефонує протягом одного робочого дня</mark> і запропонує зручний час. Поля, позначені <strong>*</strong>, обов'язкові.</p>
+
+      <form class="form" id="feedbackForm" action="process.php" method="POST" enctype="multipart/form-data">
+
+        <fieldset class="form__fieldset">
+          <legend class="form__legend">Особисті дані</legend>
+
+          <div class="form__field">
+            <label class="form__label form__label--required" for="name">Ім'я</label>
+            <input class="form__input" type="text" id="name" name="name" required minlength="2" maxlength="50" autocomplete="name">
+            <span class="form__error" aria-live="polite"></span>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label form__label--required" for="email">Електронна пошта</label>
+            <input class="form__input" type="email" id="email" name="email" required autocomplete="email" placeholder="name@example.com">
+            <span class="form__error" aria-live="polite"></span>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label form__label--required" for="phone">Телефон</label>
+            <input class="form__input" type="tel" id="phone" name="phone" required pattern="\+380[0-9]{9}" placeholder="+380501234567" autocomplete="tel">
+            <small class="form__hint">Формат: <em>+380</em> та дев'ять цифр.</small>
+            <span class="form__error" aria-live="polite"></span>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="birthdate">Дата народження</label>
+            <input class="form__input" type="date" id="birthdate" name="birthdate" max="2026-12-01">
+            <span class="form__error"></span>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="password">Створіть пароль для особистого кабінету</label>
+            <input class="form__input" type="password" id="password" name="password" minlength="8" pattern=".*[0-9].*" autocomplete="new-password">
+            <small class="form__hint">Не менше 8 символів, <strong>щонайменше одна цифра</strong>.</small>
+            <span class="form__error"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__fieldset">
+          <legend class="form__legend">Деталі звернення</legend>
+
+          <div class="form__field">
+            <label class="form__label form__label--required" for="topic">Тема звернення</label>
+            <select class="form__select" id="topic" name="topic" required>
+              <option value="">— оберіть тему —</option>
+              <option value="trial">Пробне тренування</option>
+              <option value="membership">Абонементи та ціни</option>
+              <option value="personal">Персональні тренування</option>
+              <option value="group">Групові заняття</option>
+              <option value="general">Інше питання</option>
+            </select>
+            <span class="form__error"></span>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="people">Кількість осіб на пробне тренування</label>
+            <input class="form__input" type="number" id="people" name="people" min="1" max="5" step="1" value="1">
+            <span class="form__error"></span>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="website">Посилання на ваш профіль у соцмережі</label>
+            <input class="form__input" type="url" id="website" name="website" placeholder="https://instagram.com/ваш-профіль">
+            <span class="form__error"></span>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label form__label--required" for="message">Повідомлення</label>
+            <textarea class="form__textarea" id="message" name="message" rows="5" required maxlength="500"></textarea>
+            <div class="form__counter" id="messageCounter" aria-live="off">0 / 500 символів</div>
+            <small class="form__hint">Напишіть ціль тренувань і чи є протипоказання.</small>
+            <span class="form__error" aria-live="polite"></span>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="attachment">Прикріпити файл (довідка від лікаря), за потреби</label>
+            <input class="form__input" type="file" id="attachment" name="attachment" accept=".pdf,.png,.jpg,.jpeg">
+            <small class="form__hint">Дозволено: PDF, PNG, JPG.</small>
+            <span class="form__error"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__fieldset">
+          <legend class="form__legend">Налаштування зв'язку</legend>
+
+          <p><strong>Бажаний спосіб зв'язку</strong></p>
+          <div class="form__choice">
+            <input type="radio" id="contact-email" name="contact_method" value="email" checked>
+            <label for="contact-email">Електронна пошта</label>
+          </div>
+          <div class="form__choice">
+            <input type="radio" id="contact-phone" name="contact_method" value="phone">
+            <label for="contact-phone">Телефон</label>
+          </div>
+          <div class="form__choice">
+            <input type="radio" id="contact-messenger" name="contact_method" value="messenger">
+            <label for="contact-messenger">Месенджер</label>
+          </div>
+
+          <p><strong>Додатково</strong></p>
+          <div class="form__choice">
+            <input type="checkbox" id="newsletter" name="interests[]" value="Розсилка новин">
+            <label for="newsletter">Підписатися на розсилку</label>
+          </div>
+          <div class="form__choice">
+            <input type="checkbox" id="sms" name="interests[]" value="SMS-нагадування про заняття">
+            <label for="sms">Отримувати SMS-нагадування про заняття</label>
+          </div>
+
+          <div class="form__field">
+            <div class="form__choice">
+              <input type="checkbox" id="agree" name="agree" value="yes" required>
+              <label class="form__label--required" for="agree">Погоджуюсь з <em>умовами користування</em></label>
+            </div>
+            <small class="form__hint">Ми <strong>не передаємо</strong> ваші дані третім особам.</small>
+            <span class="form__error" aria-live="polite"></span>
+          </div>
+        </fieldset>
+
+        <div class="form__actions">
+          <button class="btn form__button" type="submit">Надіслати заявку</button>
+          <button class="btn btn--secondary form__button form__button--secondary" type="reset">Очистити</button>
+        </div>
+      </form>
+    </main>
+
+      <aside class="layout__aside" aria-label="Бічна панель">
+        <section class="widget">
+          <h2 class="widget__title">Останні новини</h2>
+          <ul class="widget__list">
+            <li><strong>5 грудня</strong> — відкрита лекція про харчування.</li>
+            <li><strong>12 грудня</strong> — новорічний кросфіт-марафон.</li>
+            <li><strong>20 грудня</strong> — святковий графік роботи.</li>
+          </ul>
+        </section>
+        <section class="widget">
+          <h2 class="widget__title">Корисні посилання</h2>
+          <ul class="widget__list">
+            <li><a href="https://developer.mozilla.org/uk/" target="_blank" rel="noopener noreferrer">Документація MDN (нова вкладка)</a></li>
+            <li><a href="info.txt" download>Завантажити інформацію про зал</a></li>
+            <li><a href="feedback.html">Записатися на пробне</a></li>
+          </ul>
+        </section>
+      </aside>
+
+    <footer class="layout__footer site-footer">
+      <p>© <span class="js-year">2026</span> Спортзал «Атлант». Навчальний проєкт з дисципліни «Веб-технології та веб-дизайн».</p>
+      <p><a href="#top">Догори</a> · <a href="contacts.html">Контакти</a> · <a href="404.html">Сторінка 404</a></p>
+    </footer>
+  </div>
+
+  <!-- Кнопка «Догори»: position: fixed, з'являється після прокручування -->
+  <a class="back-to-top" href="#top" aria-label="Прокрутити сторінку догори" title="Догори">↑</a>
+</body>
+</html>

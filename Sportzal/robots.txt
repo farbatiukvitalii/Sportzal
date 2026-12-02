@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /process.php
+
+# Замініть адресу на свою після публікації на GitHub Pages
+Sitemap: https://USERNAME.github.io/REPO-NAME/sitemap.xml

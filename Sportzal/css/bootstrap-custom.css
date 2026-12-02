@@ -1,0 +1,13 @@
+/* Мінімальний власний CSS для Bootstrap-версії (лаб. 13) */
+body {
+  background-color: #f5f7fa;
+}
+
+.card:hover {
+  box-shadow: 0 0.8rem 2rem rgba(31, 58, 95, 0.25) !important;
+}
+
+.card-img-top {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}

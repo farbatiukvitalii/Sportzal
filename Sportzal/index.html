@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Спортзал «Атлант» — тренажерний зал у Чернівцях</title>
+  <meta name="description" content="Тренажерний зал у центрі Чернівців: силова та кардіо-зони, групові програми, персональні тренування. Перше пробне тренування безкоштовне.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body class="has-banner">
+  <!-- Банер угорі сторінки: position: fixed, закривається кнопкою (js/app.js) -->
+  <div class="banner" role="region" aria-label="Оголошення">
+    <p class="banner__text">Пробне тренування безкоштовне — запишіться до кінця місяця.</p>
+    <button class="banner__close" type="button" aria-label="Закрити оголошення">×</button>
+  </div>
+
+  <div class="layout" id="top">
+    <!-- Шапка сайту (sticky) -->
+    <header class="layout__header site-header" id="site-header">
+      <a id="site-brand" href="index.html" title="На головну">
+        <img class="site-header__logo" src="img/logo.svg" width="44" height="44" alt="Логотип спортзалу «Атлант»: гантель">
+        <span class="site-header__title">Спортзал «Атлант»<span class="site-header__slogan">Тренажерний зал у Чернівцях</span></span>
+      </a>
+    </header>
+
+    <!-- Головне меню: однакове на всіх сторінках -->
+    <nav class="layout__nav nav" aria-label="Головне меню">
+      <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link nav__link--active" href="index.html" title="Головна сторінка спортзалу" aria-current="page">Головна</a></li>
+          <li class="nav__item"><a class="nav__link" href="about.html" title="Про зал, зони та як побудовано сайт">Про зал</a></li>
+          <li class="nav__item"><a class="nav__link" href="schedule.html" title="Розклад групових занять">Розклад</a></li>
+          <li class="nav__item"><a class="nav__link" href="location.html" title="Карта та як нас знайти">Локація</a></li>
+          <li class="nav__item"><a class="nav__link" href="contacts.html" title="Телефон, пошта та графік роботи">Контакти</a></li>
+          <li class="nav__item"><a class="nav__link" href="feedback.html" title="Запис на пробне тренування">Запис</a></li>
+          <li class="nav__item"><a class="nav__link" href="calculator.html" title="Калькулятор, ІМТ і конвертер температур">Калькулятор</a></li>
+          <li class="nav__item"><a class="nav__link" href="index-bootstrap.html" title="Та сама головна сторінка на Bootstrap 5">Bootstrap-версія</a></li>
+      </ul>
+    </nav>
+
+    <main class="layout__main">
+      <!-- Hero-секція з градієнтом -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__content">
+          <h1 class="hero__title" id="hero-title">Тренуйтеся регулярно — результат прийде</h1>
+          <p class="hero__text">«Атлант» — зал у центрі Чернівців: сучасні тренажери, групові програми та тренери, які складають план під вашу ціль, а не під шаблон.</p>
+          <p class="hero__links">Швидкі переходи: <a href="#faq">питання та відповіді</a> · <a href="#api">спільнота клубу</a></p>
+          <a class="btn btn--light btn--pulse" href="feedback.html">Записатися на пробне</a>
+        </div>
+        <img class="hero__image" src="img/hero-dumbbell.svg" width="180" height="180" alt="Гантель — символ силових тренувань">
+      </section>
+
+      <!-- Програми: картки на Flexbox -->
+      <section class="section" id="programs">
+        <h2>Наші програми</h2>
+        <p class="section__lead">Шість напрямків: обирайте один або поєднуйте силові, кардіо та відновлення.</p>
+        <div class="card-list">
+        <article class="card">
+          <img class="card__image" src="img/program-gym.svg" width="300" height="200" loading="lazy" alt="Ілюстрація програми: Тренажерний зал">
+          <div class="card__body">
+            <h3 class="card__title">Тренажерний зал</h3>
+            <p class="card__text">Вільні ваги, силові тренажери та зона функціонального тренінгу. Допоможемо підібрати навантаження.</p>
+            <a class="card__button" href="feedback.html" title="Записатися на програму «Тренажерний зал»">Записатися</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card__image" src="img/program-yoga.svg" width="300" height="200" loading="lazy" alt="Ілюстрація програми: Йога та стретчинг">
+          <div class="card__body">
+            <h3 class="card__title">Йога та стретчинг</h3>
+            <p class="card__text">Групові заняття для гнучкості, здорової спини та відновлення після силових тренувань.</p>
+            <a class="card__button" href="feedback.html" title="Записатися на програму «Йога та стретчинг»">Записатися</a>
+          </div>
+        </article>
+        <article class="card card--featured">
+          <span class="card__badge">Хіт</span>
+          <img class="card__image" src="img/program-crossfit.svg" width="300" height="200" loading="lazy" alt="Ілюстрація програми: Кросфіт">
+          <div class="card__body">
+            <h3 class="card__title">Кросфіт</h3>
+            <p class="card__text">Інтенсивні кругові тренування з гирями, штангою та власною вагою під контролем тренера.</p>
+            <a class="card__button" href="feedback.html" title="Записатися на програму «Кросфіт»">Записатися</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card__image" src="img/program-personal.svg" width="300" height="200" loading="lazy" alt="Ілюстрація програми: Персональні тренування">
+          <div class="card__body">
+            <h3 class="card__title">Персональні тренування</h3>
+            <p class="card__text">Індивідуальний план, контроль техніки та регулярні заміри прогресу.</p>
+            <a class="card__button" href="feedback.html" title="Записатися на програму «Персональні тренування»">Записатися</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card__image" src="img/program-cardio.svg" width="300" height="200" loading="lazy" alt="Ілюстрація програми: Кардіо-зона">
+          <div class="card__body">
+            <h3 class="card__title">Кардіо-зона</h3>
+            <p class="card__text">Бігові доріжки, велотренажери та гребні тренажери з моніторингом пульсу.</p>
+            <a class="card__button" href="feedback.html" title="Записатися на програму «Кардіо-зона»">Записатися</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card__image" src="img/program-boxing.svg" width="300" height="200" loading="lazy" alt="Ілюстрація програми: Бокс і кікбоксинг">
+          <div class="card__body">
+            <h3 class="card__title">Бокс і кікбоксинг</h3>
+            <p class="card__text">Техніка ударів, робота на грушах і лапах. Спарингів не буде, якщо ви не захочете.</p>
+            <a class="card__button" href="feedback.html" title="Записатися на програму «Бокс і кікбоксинг»">Записатися</a>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <hr>
+
+      <!-- Як почати: впорядкований список -->
+      <section class="section" id="start">
+        <h2>Як почати тренуватися</h2>
+        <ol class="steps">
+          <li class="steps__item">Залиште заявку на сторінці <a href="feedback.html">«Запис»</a>.</li>
+          <li class="steps__item">Дочекайтеся дзвінка адміністратора — він запропонує зручний час.</li>
+          <li class="steps__item">Прийдіть на безкоштовне пробне тренування зі змінним взуттям і рушником.</li>
+          <li class="steps__item">Тренер проведе вступні заміри та складе план на перші чотири тижні.</li>
+          <li class="steps__item">Оберіть групові заняття за <a href="schedule.html">розкладом</a> та абонемент.</li>
+        </ol>
+      </section>
+
+      <!-- Показати більше та лічильник (лаб. 11) -->
+      <section class="section" id="why">
+        <h2>Чому «Атлант»</h2>
+        <p>Ми не женемося за кількістю клієнтів: у залі завжди є вільні тренажери, а тренер на майданчику допомагає з технікою, а не лише стежить за годинником. <br>Це особливо важливо новачкам, яким потрібен час, щоб освоїтися.</p>
+        <ul class="benefits">
+          <li class="benefits__item">Тренер на майданчику в кожну зміну</li>
+          <li class="benefits__item">Безкоштовне пробне тренування та вступні заміри</li>
+          <li class="benefits__item">Душові, сауна та камери зберігання</li>
+        </ul>
+        <button class="btn btn--secondary" id="showMoreBtn" type="button" aria-expanded="false" aria-controls="moreBlock">Показати більше</button>
+        <div class="more" id="moreBlock">
+          <p>Щоп'ятниці ввечері в залі проходить відкрите заняття для новачків: тренер показує техніку базових вправ — присідань, станової тяги та жиму — і відповідає на запитання. Записуватися заздалегідь не потрібно.</p>
+        </div>
+        <div class="counter">
+          <button class="btn" id="counterBtn" type="button">Хочу на тренування!</button>
+          <span> Натиснуто разів: <span class="counter__value" id="counterValue">0</span></span>
+        </div>
+      </section>
+
+      <hr>
+
+      <!-- Вкладки (лаб. 15) -->
+      <section class="section" id="info">
+        <h2>Інформація про зал</h2>
+        <div class="tabs">
+          <div class="tabs__bar" role="tablist" aria-label="Розділи інформації">
+            <button class="tabs__btn" type="button" role="tab" data-tab="about" aria-selected="true">Про нас</button>
+            <button class="tabs__btn" type="button" role="tab" data-tab="benefits" aria-selected="false">Наші переваги</button>
+            <button class="tabs__btn" type="button" role="tab" data-tab="reviews" aria-selected="false">Відгуки</button>
+            <button class="tabs__btn" type="button" role="tab" data-tab="contacts" aria-selected="false">Контакти</button>
+          </div>
+          <div class="tabs__panel active" id="about" role="tabpanel">
+            <p>Зал працює в Чернівцях із 2018 року. Площа — 900 м², три зони: силова, кардіо та зал групових програм.</p>
+          </div>
+          <div class="tabs__panel" id="benefits" role="tabpanel">
+            <p>Сучасне обладнання, тренери з профільною освітою, зручний графік із 6:30 до 23:00 та безкоштовна парковка біля входу.</p>
+          </div>
+          <div class="tabs__panel" id="reviews" role="tabpanel">
+            <p><strong>Марина:</strong> «Через три місяці зникли болі в спині, а головне — з'явилося бажання приходити».</p>
+            <p><strong>Тарас:</strong> «Подобається, що не доводиться чекати на тренажер, навіть увечері».</p>
+          </div>
+          <div class="tabs__panel" id="contacts" role="tabpanel">
+            <p>Телефон: <a href="tel:+380501234567">+380 50 123 45 67</a>. Пошта: <a href="mailto:info@atlant-gym.example">info@atlant-gym.example</a>. Детальніше — на сторінці <a href="contacts.html">«Контакти»</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ: акордеон (лаб. 15) -->
+      <section class="section" id="faq">
+        <h2>Питання та відповіді</h2>
+        <div class="accordion">
+        <div class="accordion__item">
+          <button class="accordion__header" type="button" aria-expanded="false">Чи потрібен досвід тренувань?</button>
+          <div class="accordion__body">
+            <p>Ні. Більшість наших клієнтів починали з нуля. Тренер покаже техніку базових вправ і підбере навантаження, яке не перевантажує.</p>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__header" type="button" aria-expanded="false">Що взяти на перше тренування?</button>
+          <div class="accordion__body">
+            <p>Змінне взуття, спортивний одяг, рушник і воду. Душові та камери зберігання в залі є.</p>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__header" type="button" aria-expanded="false">Скільки коштує абонемент?</button>
+          <div class="accordion__body">
+            <p>Вартість залежить від кількості відвідувань і часу дня: від разового заняття до річного безлімітного. Актуальні ціни адміністратор називає на пробному тренуванні.</p>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__header" type="button" aria-expanded="false">Чи можна заморозити абонемент?</button>
+          <div class="accordion__body">
+            <p>Так, до 30 днів на рік за заявою — наприклад, на час хвороби чи відпустки.</p>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__header" type="button" aria-expanded="false">Чи є безкоштовне пробне тренування?</button>
+          <div class="accordion__body">
+            <p>Так. Запишіться через форму, і адміністратор запропонує зручний час. Пробне триває одну годину разом із тренером.</p>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- Дані з публічного API (лаб. 15) -->
+      <section class="section" id="api">
+        <h2>Спільнота клубу</h2>
+        <p class="section__lead">Тестовий список учасників завантажується з публічного API jsonplaceholder.typicode.com без перезавантаження сторінки.</p>
+        <div class="api__toolbar">
+          <button class="btn btn--secondary" id="loadDataBtn" type="button">Оновити дані</button>
+          <p class="api__loading hidden" id="loadingIndicator" role="status">Завантаження...</p>
+        </div>
+        <div id="apiData" aria-live="polite"></div>
+      </section>
+
+      <!-- Службове повідомлення, приховане через display: none (лаб. 8) -->
+      <p class="notice" id="serviceNotice">Службове повідомлення-заготовка (display: none).</p>
+    </main>
+
+      <aside class="layout__aside" aria-label="Бічна панель">
+        <section class="widget">
+          <h2 class="widget__title">Останні новини</h2>
+          <ul class="widget__list">
+            <li><strong>5 грудня</strong> — відкрита лекція про харчування.</li>
+            <li><strong>12 грудня</strong> — новорічний кросфіт-марафон.</li>
+            <li><strong>20 грудня</strong> — святковий графік роботи.</li>
+          </ul>
+        </section>
+        <section class="widget">
+          <h2 class="widget__title">Корисні посилання</h2>
+          <ul class="widget__list">
+            <li><a href="https://developer.mozilla.org/uk/" target="_blank" rel="noopener noreferrer">Документація MDN (нова вкладка)</a></li>
+            <li><a href="info.txt" download>Завантажити інформацію про зал</a></li>
+            <li><a href="feedback.html">Записатися на пробне</a></li>
+          </ul>
+        </section>
+      </aside>
+
+    <footer class="layout__footer site-footer">
+      <p>© <span class="js-year">2026</span> Спортзал «Атлант». Навчальний проєкт з дисципліни «Веб-технології та веб-дизайн».</p>
+      <p><a href="#top">Догори</a> · <a href="contacts.html">Контакти</a> · <a href="404.html">Сторінка 404</a></p>
+    </footer>
+  </div>
+
+  <!-- Кнопка «Догори»: position: fixed, з'являється після прокручування -->
+  <a class="back-to-top" href="#top" aria-label="Прокрутити сторінку догори" title="Догори">↑</a>
+</body>
+</html>

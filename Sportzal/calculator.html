@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор та ІМТ — спортзал «Атлант»</title>
+  <meta name="description" content="Інтерактивні інструменти на JavaScript: калькулятор з обробкою ділення на нуль, розрахунок індексу маси тіла та конвертер температур.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/calculator.js" defer></script>
+</head>
+<body class="has-banner">
+  <!-- Банер угорі сторінки: position: fixed, закривається кнопкою (js/app.js) -->
+  <div class="banner" role="region" aria-label="Оголошення">
+    <p class="banner__text">Пробне тренування безкоштовне — запишіться до кінця місяця.</p>
+    <button class="banner__close" type="button" aria-label="Закрити оголошення">×</button>
+  </div>
+
+  <div class="layout layout--wide" id="top">
+    <!-- Шапка сайту (sticky) -->
+    <header class="layout__header site-header" id="site-header">
+      <a id="site-brand" href="index.html" title="На головну">
+        <img class="site-header__logo" src="img/logo.svg" width="44" height="44" alt="Логотип спортзалу «Атлант»: гантель">
+        <span class="site-header__title">Спортзал «Атлант»<span class="site-header__slogan">Тренажерний зал у Чернівцях</span></span>
+      </a>
+    </header>
+
+    <!-- Головне меню: однакове на всіх сторінках -->
+    <nav class="layout__nav nav" aria-label="Головне меню">
+      <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="index.html" title="Головна сторінка спортзалу">Головна</a></li>
+          <li class="nav__item"><a class="nav__link" href="about.html" title="Про зал, зони та як побудовано сайт">Про зал</a></li>
+          <li class="nav__item"><a class="nav__link" href="schedule.html" title="Розклад групових занять">Розклад</a></li>
+          <li class="nav__item"><a class="nav__link" href="location.html" title="Карта та як нас знайти">Локація</a></li>
+          <li class="nav__item"><a class="nav__link" href="contacts.html" title="Телефон, пошта та графік роботи">Контакти</a></li>
+          <li class="nav__item"><a class="nav__link" href="feedback.html" title="Запис на пробне тренування">Запис</a></li>
+          <li class="nav__item"><a class="nav__link nav__link--active" href="calculator.html" title="Калькулятор, ІМТ і конвертер температур" aria-current="page">Калькулятор</a></li>
+          <li class="nav__item"><a class="nav__link" href="index-bootstrap.html" title="Та сама головна сторінка на Bootstrap 5">Bootstrap-версія</a></li>
+      </ul>
+    </nav>
+
+    <main class="layout__main">
+      <h1>Калькулятор, ІМТ і конвертер</h1>
+      <p>Три незалежні інструменти на JavaScript: вони працюють без перезавантаження сторінки.</p>
+
+      <section class="calc" aria-labelledby="calc-title">
+        <h2 id="calc-title">Калькулятор</h2>
+        <div class="calc__row">
+          <input class="form__input" type="number" id="numA" step="any" aria-label="Перше число" placeholder="Перше число">
+          <select class="form__select" id="operation" aria-label="Операція">
+            <option value="+">+</option>
+            <option value="-">−</option>
+            <option value="*">×</option>
+            <option value="/">÷</option>
+          </select>
+          <input class="form__input" type="number" id="numB" step="any" aria-label="Друге число" placeholder="Друге число">
+        </div>
+        <div class="form__actions">
+          <button class="btn" id="calcBtn" type="button">Обчислити</button>
+          <button class="btn btn--secondary" id="clearBtn" type="button">Очистити результат</button>
+        </div>
+        <p class="calc__result" id="calcResult" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="calc" aria-labelledby="bmi-title">
+        <h2 id="bmi-title">Індекс маси тіла (ІМТ)</h2>
+        <div class="calc__row">
+          <input class="form__input" type="number" id="bmiWeight" step="any" min="1" aria-label="Вага в кілограмах" placeholder="Вага, кг">
+          <input class="form__input" type="number" id="bmiHeight" step="any" min="1" aria-label="Зріст у сантиметрах" placeholder="Зріст, см">
+        </div>
+        <button class="btn" id="bmiBtn" type="button">Розрахувати ІМТ</button>
+        <p class="calc__result" id="bmiResult" role="status" aria-live="polite"></p>
+        <p><small>Орієнтовний показник, не є медичним висновком. Для індивідуальної оцінки зверніться до лікаря чи тренера.</small></p>
+      </section>
+
+      <section class="calc" aria-labelledby="temp-title">
+        <h2 id="temp-title">Конвертер температур</h2>
+        <div class="calc__row">
+          <input class="form__input" type="number" id="tempValue" step="any" aria-label="Температура" placeholder="Температура">
+        </div>
+        <div class="form__choice">
+          <input type="radio" id="dir-c2f" name="direction" value="c2f" checked>
+          <label for="dir-c2f">Цельсій → Фаренгейт</label>
+        </div>
+        <div class="form__choice">
+          <input type="radio" id="dir-f2c" name="direction" value="f2c">
+          <label for="dir-f2c">Фаренгейт → Цельсій</label>
+        </div>
+        <button class="btn" id="convertBtn" type="button">Перевести</button>
+        <p class="calc__result" id="tempResult" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="layout__footer site-footer">
+      <p>© <span class="js-year">2026</span> Спортзал «Атлант». Навчальний проєкт з дисципліни «Веб-технології та веб-дизайн».</p>
+      <p><a href="#top">Догори</a> · <a href="contacts.html">Контакти</a> · <a href="404.html">Сторінка 404</a></p>
+    </footer>
+  </div>
+
+  <!-- Кнопка «Догори»: position: fixed, з'являється після прокручування -->
+  <a class="back-to-top" href="#top" aria-label="Прокрутити сторінку догори" title="Догори">↑</a>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Розклад групових занять — спортзал «Атлант»</title>
+  <meta name="description" content="Актуальний розклад групових занять спортзалу «Атлант»: йога, пілатес, кросфіт, бокс, зумба та функціональний тренінг з понеділка по п'ятницю.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body class="has-banner">
+  <!-- Банер угорі сторінки: position: fixed, закривається кнопкою (js/app.js) -->
+  <div class="banner" role="region" aria-label="Оголошення">
+    <p class="banner__text">Пробне тренування безкоштовне — запишіться до кінця місяця.</p>
+    <button class="banner__close" type="button" aria-label="Закрити оголошення">×</button>
+  </div>
+
+  <div class="layout layout--wide" id="top">
+    <!-- Шапка сайту (sticky) -->
+    <header class="layout__header site-header" id="site-header">
+      <a id="site-brand" href="index.html" title="На головну">
+        <img class="site-header__logo" src="img/logo.svg" width="44" height="44" alt="Логотип спортзалу «Атлант»: гантель">
+        <span class="site-header__title">Спортзал «Атлант»<span class="site-header__slogan">Тренажерний зал у Чернівцях</span></span>
+      </a>
+    </header>
+
+    <!-- Головне меню: однакове на всіх сторінках -->
+    <nav class="layout__nav nav" aria-label="Головне меню">
+      <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="index.html" title="Головна сторінка спортзалу">Головна</a></li>
+          <li class="nav__item"><a class="nav__link" href="about.html" title="Про зал, зони та як побудовано сайт">Про зал</a></li>
+          <li class="nav__item"><a class="nav__link nav__link--active" href="schedule.html" title="Розклад групових занять" aria-current="page">Розклад</a></li>
+          <li class="nav__item"><a class="nav__link" href="location.html" title="Карта та як нас знайти">Локація</a></li>
+          <li class="nav__item"><a class="nav__link" href="contacts.html" title="Телефон, пошта та графік роботи">Контакти</a></li>
+          <li class="nav__item"><a class="nav__link" href="feedback.html" title="Запис на пробне тренування">Запис</a></li>
+          <li class="nav__item"><a class="nav__link" href="calculator.html" title="Калькулятор, ІМТ і конвертер температур">Калькулятор</a></li>
+          <li class="nav__item"><a class="nav__link" href="index-bootstrap.html" title="Та сама головна сторінка на Bootstrap 5">Bootstrap-версія</a></li>
+      </ul>
+    </nav>
+
+    <main class="layout__main">
+      <h1>Розклад групових занять</h1>
+      <p>Розклад чинний щотижня. «—» означає, що групового заняття немає: зал відкритий для вільних тренувань.</p>
+
+      <div class="table-wrap">
+        <table class="table table--schedule">
+          <caption class="table__caption">Розклад групових занять на тиждень</caption>
+          <thead>
+            <tr>
+              <th scope="col">Час</th>
+              <th scope="col">Пн</th>
+              <th scope="col">Вт</th>
+              <th scope="col">Ср</th>
+              <th scope="col">Чт</th>
+              <th scope="col">Пт</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">07:00–08:00</th>
+              <td class="table__cell--double" rowspan="2">Кросфіт-інтенсив (2 години)</td>
+              <td>Йога</td>
+              <td>Пілатес</td>
+              <td>Йога</td>
+              <td>Стретчинг</td>
+            </tr>
+            <tr>
+              <th scope="row">08:15–09:15</th>
+              <td>Функціональний тренінг</td>
+              <td>TRX</td>
+              <td>Функціональний тренінг</td>
+              <td>Зумба</td>
+            </tr>
+            <tr>
+              <th scope="row">12:00–13:00</th>
+              <td class="table__cell--lunch" colspan="5">Технічна перерва: прибирання залу</td>
+            </tr>
+            <tr>
+              <th scope="row">18:00–19:00</th>
+              <td>Силове кругове</td>
+              <td>Бокс</td>
+              <td>Силове кругове</td>
+              <td>Бокс</td>
+              <td>Кросфіт</td>
+            </tr>
+            <tr>
+              <th scope="row">19:15–20:15</th>
+              <td>Зумба</td>
+              <td>Стретчинг</td>
+              <td>Йога</td>
+              <td>—</td>
+              <td>Йога</td>
+            </tr>
+            <tr>
+              <th scope="row">20:30–21:30</th>
+              <td>—</td>
+              <td>Кросфіт</td>
+              <td>Бокс</td>
+              <td>Пілатес</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Занять на день</th>
+              <td>4</td>
+              <td>5</td>
+              <td>5</td>
+              <td>4</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <th scope="row">Усього</th>
+              <td colspan="5">22 заняття на тиждень (двогодинний інтенсив рахується як два)</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <hr>
+
+      <div class="table-wrap">
+        <table class="table table--narrow table--bells">
+          <caption class="table__caption">Час проведення занять</caption>
+          <thead>
+            <tr>
+              <th scope="col">Заняття</th>
+              <th scope="col">Час</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>07:00–08:00</td></tr>
+            <tr><td>2</td><td>08:15–09:15</td></tr>
+            <tr><td>3</td><td>18:00–19:00</td></tr>
+            <tr><td>4</td><td>19:15–20:15</td></tr>
+            <tr><td>5</td><td>20:30–21:30</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="layout__footer site-footer">
+      <p>© <span class="js-year">2026</span> Спортзал «Атлант». Навчальний проєкт з дисципліни «Веб-технології та веб-дизайн».</p>
+      <p><a href="#top">Догори</a> · <a href="contacts.html">Контакти</a> · <a href="404.html">Сторінка 404</a></p>
+    </footer>
+  </div>
+
+  <!-- Кнопка «Догори»: position: fixed, з'являється після прокручування -->
+  <a class="back-to-top" href="#top" aria-label="Прокрутити сторінку догори" title="Догори">↑</a>
+</body>
+</html>

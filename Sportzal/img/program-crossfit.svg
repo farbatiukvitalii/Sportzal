@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="crossfit">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a53508"/><stop offset="1" stop-color="#ec7a3c"/></linearGradient></defs>
+<rect width="300" height="200" fill="url(#g)"/><circle cx="150" cy="128" r="44" fill="#fff"/><path d="M120 92q30-56 60 0" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"/></svg>
